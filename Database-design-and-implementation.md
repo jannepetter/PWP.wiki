@@ -122,7 +122,8 @@ The table for users, e.g company owner or HR who creates the Job offers
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
-![Datebase schema](/PWP.wiki/uploads/db_schema.png)
+![Datebase schema](./uploads/db_schema.png)
+
 ---
 
 ## Database implementation
