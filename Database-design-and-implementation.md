@@ -76,18 +76,53 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 </details>
 
 ---
-
+Tag table:  
+Tag is for site users being able to filter and find the jobs they are seeking. It also provides some efficiency for the queries  
+e.g not needing to search through titles and body text the keywords.
 :pencil2: *The table can have the following structure*
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
+|id|int||Primary key||| 
+|name|string|string up to 15 char|the tag name|unique|| 
 ||||||| 
-||||||| 
+
+---  
+Job table:  
+The jobs offers at the site.
+:pencil2: *The table can have the following structure*
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|id|int||Primary key||| 
+|title|string|string up to 50 char|the job title|required|| 
+|text|string|string up to 1000 char|the body text|required|| 
+|user_id|FK|to user table|||| 
+|video_link|string|string up to 300 char|to youtube etc. for info about the job|optional|| 
+|image_url|string|string up to 300 char|option for image url|optional|| 
+|site_link|string|string up to 300 char|option for company site url|optional|| 
+|location|string|string up to 20 char|location of the job|optional|| 
+|valid_until|datetime||the time until the job offer is open|optional|| 
+|tags|many to many relation||info attached to job for searching purposes|optional||  
+
+---  
+User table:  
+The table for users, e.g company owner or HR who creates the Job offers  
+:pencil2: *The table can have the following structure*
+  
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|id|int||Primary key||| 
+|username|string|string up to 50 char|the login username|unique|| 
+|password|string|string up to 50 char|the password||| 
+|jobs|one to many relation||the users created Job offers||| 
+|contact_email|string|string up to 50 char|the email that people can send CVs etc|optional|| 
+|contact_phone|string|string up to 20 char|contact phone number for the user|optional|| 
 ||||||| 
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
+![Datebase schema](/PWP.wiki/uploads/db_schema.png)
 ---
 
 ## Database implementation
@@ -127,7 +162,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 ## Resources allocation 
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
+|db and initial routes|Janne Uutela|a few hours| 
 |||| 
 |||| 
 |||| 
